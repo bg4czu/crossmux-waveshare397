@@ -1,0 +1,26 @@
+diff --git a/libs/hardware/BoardConfig/include/BoardConfig.h b/libs/hardware/BoardConfig/include/BoardConfig.h
+index 612be9b..5938709 100644
+--- a/libs/hardware/BoardConfig/include/BoardConfig.h
++++ b/libs/hardware/BoardConfig/include/BoardConfig.h
+@@ -2167,8 +2167,8 @@ constexpr BoardProfile MURPHY_M4 = {
+     {}};
+ 
+ // --- Waveshare ESP32-S3 ePaper 3.97 — SSD1677 + AXP2101 -------------------
+-// The AXP2101 is owned by the consumer HAL. The profile exposes only the
+-// direct panel, SDMMC, buttons, and PCF85063A RTC wiring.
++// The AXP2101 is owned by the consumer HAL. The profile exposes the direct
++// panel, SDMMC, buttons, PCF85063A RTC, and the on-board QMI8658 IMU.
+ constexpr BoardProfile WAVESHARE_EPAPER_397 = {
+     Board::WaveshareEpaper397,
+     "waveshare_epaper_397",
+@@ -2192,7 +2192,9 @@ constexpr BoardProfile WAVESHARE_EPAPER_397 = {
+     {16, 17, 15, 7, 8, 18, 4},
+     NO_GAUGE,
+     NO_MIC,
+-    {41, 42, 400000, 0x51, 0, 0, 0, RtcType::Pcf85063, ImuType::None},
++    // The RTC and QMI8658 share the board I2C bus (SDA41/SCL42). The vendor
++    // board uses the QMI8658 address 0x6B; the driver also supports 0x6A.
++    {41, 42, 400000, 0x51, 0, 0x6B, 0, RtcType::Pcf85063, ImuType::Qmi8658},
+     1.0f,
+     {}};
+ 
